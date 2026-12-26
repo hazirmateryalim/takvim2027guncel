@@ -41,6 +41,36 @@ canvas{width:100%;max-width:540px;height:auto;border-radius:10px;box-shadow:0 4p
 </style>
 </head>
 <body>
+<script>
+(function(){
+var ua=navigator.userAgent||'';
+if(!/Instagram|FBAN|FBAV|FB_IAB|Messenger/i.test(ua))return;
+var url=location.href.split('#')[0],android=/Android/i.test(ua);
+function openExt(){location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(url)+';end'}
+var tried=false;try{tried=sessionStorage.getItem('hm_ext')==='1'}catch(e){}
+if(android&&!tried){try{sessionStorage.setItem('hm_ext','1')}catch(e){}openExt()}
+function btn(txt,bg,fg,fn){var b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('style','display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font:700 1rem system-ui,sans-serif;cursor:pointer;background:'+bg+';color:'+fg);b.onclick=fn;return b}
+function build(){
+  var o=document.createElement('div');o.setAttribute('style','position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:rgba(20,30,50,.75);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,sans-serif');
+  var c=document.createElement('div');c.setAttribute('style','background:#fff;color:#1d2a3a;border-radius:20px;max-width:380px;width:100%;padding:22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4);line-height:1.45');
+  var h=document.createElement('div');h.textContent='Tarayıcıda açın';h.setAttribute('style','font-weight:800;font-size:1.25rem;margin-bottom:8px');
+  var t=document.createElement('div');t.setAttribute('style','font-size:.95rem;color:#44546a');
+  t.textContent=android?'Instagram içinde PDF ve JPG indirme çalışmaz. Sayfayı normal tarayıcınızda açın.':'Instagram içinde PDF ve JPG indirme çalışmaz. Sağ üstteki ⋯ veya paylaş simgesine dokunup “Safari’de aç” ya da “Tarayıcıda aç” seçeneğini seçin.';
+  c.appendChild(h);c.appendChild(t);
+  if(android)c.appendChild(btn('Tarayıcıda aç','#2a7de1','#fff',openExt));
+  var cp=btn('Linki kopyala','#eef3fa','#2a7de1',function(){
+    function ok(){cp.textContent='Kopyalandı ✓'}
+    function fb(){var a=document.createElement('textarea');a.value=url;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fb)}else fb();
+  });
+  c.appendChild(cp);
+  var sk=document.createElement('button');sk.type='button';sk.textContent='Yine de devam et';sk.setAttribute('style','margin-top:12px;background:none;border:0;color:#6b7b90;font:600 .85rem system-ui,sans-serif;text-decoration:underline;cursor:pointer');sk.onclick=function(){o.remove()};
+  c.appendChild(sk);o.appendChild(c);document.body.appendChild(o);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+
 <main id="mv">
 <section class="card">
 <h1>HAZIR MATERYALİM 2027 TAKVİMİ</h1>
